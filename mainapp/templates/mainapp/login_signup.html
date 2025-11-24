@@ -1,0 +1,145 @@
+{% load static %}
+{% load widget_tweaks %}
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ورود / ثبت‌نام | Pikabit</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <style>
+    body {
+      background-color: #111;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: "Vazirmatn", sans-serif;
+      padding: 20px;
+    }
+    .container {
+      background-color: #1a1a1a;
+      padding: 40px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 8px 20px rgba(0, 255, 170, 0.3);
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #00ffaa;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+    .form-group {
+      margin-bottom: 15px;
+      display: flex;
+      flex-direction: column;
+    }
+    .form-group label {
+      margin-bottom: 5px;
+      font-weight: bold;
+      color: #00ffaa;
+    }
+    .form-input {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 8px;
+      border: 1px solid #00ffaa;
+      background-color: #222;
+      color: #fff;
+      font-size: 1rem;
+      direction: rtl;
+      text-align: right;
+    }
+    .form-input::placeholder { color: #aaa; }
+    .form-help {
+      font-size: 0.85rem;
+      color: #aaa;
+      margin-top: 3px;
+    }
+    .form-button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background-color: #00ffaa;
+      color: #111;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      text-align: center;
+      margin-top: 10px;
+    }
+    .form-button:hover { background-color: #00cc88; color: #fff; }
+    .toggle {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+    .toggle a {
+      color: #00ffaa;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .toggle a:hover { text-decoration: underline; }
+    .errorlist {
+      color: #ff5555;
+      margin-top: 5px;
+      margin-bottom: 0;
+      list-style: none;
+      padding: 0;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  {% if form_type == "login" %}
+    <h2>ورود به پیکا</h2>
+  {% else %}
+    <h2>ثبت‌نام در پیکا</h2>
+  {% endif %}
+
+  <form method="POST">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    
+    {% for field in form %}
+      <div class="form-group">
+        {{ field.label_tag }}
+        {{ field|add_class:"form-input" }}
+        {% if field.help_text %}
+          <div class="form-help">{{ field.help_text }}</div>
+        {% endif %}
+        {% if field.errors %}
+          <ul class="errorlist">
+            {% for error in field.errors %}
+              <li>{{ error }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+    {% endfor %}
+
+    <button type="submit" class="form-button">
+      {% if form_type == "login" %}ورود{% else %}ثبت‌نام{% endif %}
+    </button>
+  </form>
+
+  <div class="toggle">
+    {% if form_type == "login" %}
+      حساب ندارید؟ <a href="{% url 'signup' %}">ثبت‌نام کنید</a>
+    {% else %}
+      قبلاً ثبت‌نام کرده‌اید؟ <a href="{% url 'login' %}">وارد شوید</a>
+    {% endif %}
+  </div>
+</div>
+
+</body>
+</html>

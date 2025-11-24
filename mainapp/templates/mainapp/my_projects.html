@@ -1,0 +1,30 @@
+{% extends "mainapp/base.html" %}
+{% load static %}
+
+{% block title %}پروژه‌های من{% endblock %}
+
+{% block content %}
+<section class="page-content">
+    <h1>پروژه‌های من</h1>
+    <a href="{% url 'add_project' %}" class="btn" style="margin-bottom: 20px;">افزودن پروژه جدید</a>
+
+    <div class="projects">
+        {% for project in projects %}
+        <div class="project-card">
+            {% if project.cover_image %}
+                <img src="{{ project.cover_image.url }}" alt="{{ project.title }}">
+            {% else %}
+                <img src="{% static 'back_img/back2.jpeg' %}" alt="پروژه بدون تصویر">
+            {% endif %}
+            <div class="content">
+                <h3>{{ project.title }}</h3>
+                <p>وضعیت: {{ project.get_status_display }}</p>
+                <a href="{% url 'project_detail' project.pk %}">ادامه مطلب</a>
+            </div>
+        </div>
+        {% empty %}
+            <p>هیچ پروژه‌ای ثبت نشده است.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

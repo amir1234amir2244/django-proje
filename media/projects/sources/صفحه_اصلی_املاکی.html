@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>املاک من — صفحهٔ اصلی</title>
+  <!-- اگر می‌خواهید فونت فارسی زیباتر باشد، می‌توانید لینک Google Fonts یا فونت دلخواه خود را اضافه کنید -->
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --accent: #2b6cb0; /* آبی دلنشین */
+      --muted: #6b7280;
+      --shadow: 0 8px 24px rgba(16,24,40,0.06);
+      --radius: 14px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background:linear-gradient(180deg,var(--bg),#eef2f7);
+      color:#0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:32px;
+    }
+
+    /* کانتینر اصلی */
+    .container{
+      max-width:1200px;
+      margin:0 auto;
+    }
+
+    /* هدر */
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:24px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      text-decoration:none;
+      color:inherit;
+    }
+    .logo{
+      width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#4c9fef);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px;box-shadow:var(--shadow)
+    }
+    .brand h1{margin:0;font-size:18px}
+    .brand p{margin:0;font-size:13px;color:var(--muted)}
+
+    /* جستجو و دکمه‌ها */
+    .actions{display:flex;gap:12px;align-items:center}
+    .btn{background:var(--accent);color:white;padding:10px 14px;border-radius:10px;border:0;cursor:pointer;box-shadow:var(--shadow);font-weight:600}
+    .btn.ghost{background:transparent;color:var(--accent);border:1px solid rgba(43,108,176,0.14)}
+
+    /* بخش هیرو */
+    .hero{
+      display:grid;
+      grid-template-columns:1fr 420px;
+      gap:24px;
+      align-items:stretch;
+      margin-bottom:28px;
+    }
+    .hero-card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:28px;
+      box-shadow:var(--shadow);
+      display:flex;flex-direction:column;justify-content:center;
+    }
+    .hero h2{margin:0 0 8px;font-size:24px}
+    .hero p{margin:0;color:var(--muted)}
+
+    /* جعبهٔ عکس شما */
+    .profile-photo{
+      width:100%;height:100%;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#e6eefc,#ffffff);
+    }
+    .profile-photo img{width:100%;height:100%;object-fit:cover;display:block}
+    .photo-note{font-size:12px;color:var(--muted);margin-top:8px;text-align:center}
+
+    /* فیلترها */
+    .filters{display:flex;gap:12px;margin-top:16px}
+    .search{flex:1;display:flex;gap:8px}
+    .search input{flex:1;padding:10px 12px;border-radius:10px;border:1px solid #e6e9ef}
+    .select{padding:10px;border-radius:10px;border:1px solid #e6e9ef;background:white}
+
+    /* شبکهٔ کارت‌ها */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    @media (max-width:1024px){.hero{grid-template-columns:1fr 320px}.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:700px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
+
+    .card{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+    .card .img{height:180px;background:#ddd}
+    .card img{width:100%;height:100%;object-fit:cover}
+    .card-body{padding:14px}
+    .card h3{margin:0 0 6px;font-size:16px}
+    .meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;margin-top:8px}
+
+    .price{font-weight:700;color:#0f172a}
+
+    /* پایین صفحه */
+    footer{margin-top:28px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* نکات ظاهری */
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(43,108,176,0.08);color:var(--accent);font-weight:600}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="#">
+        <div class="logo">ام</div>
+        <div>
+          <h1>املاک من</h1>
+          <p>خرید، فروش و رهن — شهر شما</p>
+        </div>
+      </a>
+
+      <div class="actions">
+        <button class="btn ghost">ورود / ثبت‌نام</button>
+        <button class="btn">حالا ملک بگذار</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <h2>خوش آمدید 👋</h2>
+        <p>در اینجا می‌توانید زمین، خانه و آپارتمان خود را ثبت و مدیریت کنید. نمونه‌ای از آگهی‌ها را در پایین ببینید یا از جستجوی سریع برای یافتن ملک مناسب استفاده کنید.</p>
+
+        <div class="filters">
+          <div class="search">
+            <input type="text" placeholder="شهر، محله یا کد ملک را وارد کنید" />
+            <button class="btn">جستجو</button>
+          </div>
+          <select class="select">
+            <option>همه نوع‌ها</option>
+            <option>زمین</option>
+            <option>آپارتمان</option>
+            <option>خانه</option>
+          </select>
+          <select class="select">
+            <option>همه قیمت‌ها</option>
+            <option>زیر 1 میلیارد</option>
+            <option>1-5 میلیارد</option>
+            <option>بالای 5 میلیارد</option>
+          </select>
+        </div>
+
+        <p class="photo-note">اگر دوست دارید عکس شما در صفحه باشد، فایل عکس را در مسیر پروژه قرار دهید و نام فایل را در تگ <code>&lt;img src="your-photo.jpg"&gt;</code> جایگزین کنید.</p>
+      </div>
+
+      <aside class="profile-photo">
+        <!-- جای عکس شما: فایل عکس را در پوشهٔ پروژه قرار دهید و نام آن را در src تغییر دهید -->
+        <img src="your-photo.jpg" alt="عکس شما (این را با نام فایل عکس خود جایگزین کنید)" onerror="this.style.opacity=0.6;this.style.objectFit='contain';this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=600 height=400><rect width=100% height=100% fill=\'%23e6eefc\'/><text x=50% y=50% dominant-baseline=middle text-anchor=middle font-size=20 fill=\'%236b7280\'>عکس خود را این‌جا قرار دهید</text></svg>'" />
+      </aside>
+    </section>
+
+    <section>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <h2 style="margin:0">آگهی‌های پیشنهادی</h2>
+        <span class="pill">24 آگهی جدید</span>
+      </div>
+
+      <div class="grid">
+        <!-- کارت نمونه 1 -->
+        <article class="card">
+          <div class="img"><img src="prop1.jpg" alt="ملک نمونه 1" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=600 height=360><rect width=100% height=100% fill=\'%23ddd\'/><text x=50% y=50% dominant-baseline=middle text-anchor=middle font-size=18 fill=\'%236b7280\'>تصویر ملک</text></svg>'"></div>
+          <div class="card-body">
+            <h3>زمین 300 متری در شهرک نمونه</h3>
+            <div class="meta"><span>شهر: تهران — محله: فلان</span><span class="price">3.200.000.000 تومان</span></div>
+          </div>
+        </article>
+
+        <!-- کارت نمونه 2 -->
+        <article class="card">
+          <div class="img"><img src="prop2.jpg" alt="ملک نمونه 2" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=600 height=360><rect width=100% height=100% fill=\'%23ddd\'/><text x=50% y=50% dominant-baseline=middle text-anchor=middle font-size=18 fill=\'%236b7280\'>تصویر ملک</text></svg>'"></div>
+          <div class="card-body">
+            <h3>آپارتمان 2 خوابه — نوساز</h3>
+            <div class="meta"><span>شهر: کرج — محله: مرکزی</span><span class="price">1.450.000.000 تومان</span></div>
+          </div>
+        </article>
+
+        <!-- کارت نمونه 3 -->
+        <article class="card">
+          <div class="img"><img src="prop3.jpg" alt="ملک نمونه 3" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=600 height=360><rect width=100% height=100% fill=\'%23ddd\'/><text x=50% y=50% dominant-baseline=middle text-anchor=middle font-size=18 fill=\'%236b7280\'>تصویر ملک</text></svg>'"></div>
+          <div class="card-body">
+            <h3>خانه ویلایی با حیاط بزرگ</h3>
+            <div class="meta"><span>شهر: شیراز — محله: زیتون</span><span class="price">2.800.000.000 تومان</span></div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <footer>
+      © 2025 املاک من — طراحی واکنش‌گرا. برای تبدیل این طرح به قالب Django (templates) هم آماده‌ام — فقط بگو.
+    </footer>
+  </div>
+</body>
+</html>

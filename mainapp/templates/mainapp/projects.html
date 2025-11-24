@@ -1,0 +1,32 @@
+{% extends "mainapp/base.html" %}
+{% load static %}
+
+{% block title %}پروژه‌ها{% endblock %}
+
+{% block content %}
+<section class="page-content">
+    <header>
+        <h1>پروژه‌ها</h1>
+        <p>منتخبی از پروژه‌های برنامه‌نویسی و طراحی</p>
+    </header>
+
+    <div class="projects">
+        {% for project in projects %}
+        <div class="project-card">
+            {% if project.cover_image %}
+                <img src="{{ project.cover_image.url }}" alt="{{ project.title }}">
+            {% else %}
+                <img src="{% static 'img/placeholder.jpg' %}" alt="بدون تصویر">
+            {% endif %}
+            <div class="content">
+                <h3>{{ project.title }}</h3>
+                <p>{{ project.short_description }}</p>
+                <a href="{{ project.get_absolute_url }}">مشاهده پروژه</a>
+            </div>
+        </div>
+        {% empty %}
+            <p>هیچ پروژه‌ای یافت نشد.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

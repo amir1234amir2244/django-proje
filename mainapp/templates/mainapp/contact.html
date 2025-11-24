@@ -1,0 +1,20 @@
+{% extends "mainapp/base.html" %}
+{% load static %}
+
+{% block title %}تماس با ما{% endblock %}
+
+{% block content %}
+<main class="page-content">
+  <h1>تماس با ما</h1>
+
+  {% if success %}
+    <p class="success-message">پیام شما با موفقیت ارسال شد ✅</p>
+  {% endif %}
+
+  <form method="POST" class="contact-form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">ارسال پیام</button>
+  </form>
+</main>
+{% endblock %}

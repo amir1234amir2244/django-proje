@@ -1,0 +1,63 @@
+{% extends "mainapp/base.html" %}
+{% load static %}
+
+{% block title %}پیکابیت | اشتراک پروژه های برنامه نویسی{% endblock %}
+{% block content %}
+
+<section class="slider">
+  <div class="slides">
+    <div class="slide active">
+      <img src="{% static 'img/m7.jpg' %}" alt="پروژه ۱">
+      <a href="{% url 'project_detail' 1 %}" class="readmore">ادامه مطلب</a>
+    </div>
+    <div class="slide">
+      <img src="{% static 'img/m7.jpg' %}" alt="پروژه ۲">
+      <a href="{% url 'project_detail' 2 %}" class="readmore">ادامه مطلب</a>
+    </div>
+  </div>
+  <button class="prev">&#10094;</button>
+  <button class="next">&#10095;</button>
+</section>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>پیکا کد</h1>
+    <p>جایی برای یادگیری، ساختن و اشتراک‌گذاری پروژه‌ها</p>
+    <a href="{% url 'projects' %}" class="btn">مشاهده پروژه‌ها</a>
+  </div>
+</section>
+
+<section class="info-section">
+  <div class="info-card reveal" style="background: url('{% static 'css/back_img/back2.jpeg' %}') center/cover no-repeat;">
+    <img src="{% static 'img/speed_512px.png' %}" alt="آیکون ۱">
+    <h3>یادگیری سریع</h3>
+    <p>با دوره‌های پروژه محور خیلی سریع‌تر یاد می‌گیری.</p>
+  </div>
+  <div class="info-card reveal" style="background: url('{% static 'css/back_img/back2.jpeg' %}') center/cover no-repeat;">
+    <img src="{% static 'img/project_setup_400px.png' %}" alt="آیکون ۲">
+    <h3>پروژه واقعی</h3>
+    <p>هر چیزی که یاد می‌گیری رو توی پروژه واقعی استفاده می‌کنی.</p>
+  </div>
+  <div class="info-card reveal" style="background: url('{% static 'css/back_img/back2.jpeg' %}') center/cover no-repeat;">
+    <img src="{% static 'img/proactivity_480px.png' %}" alt="آیکون ۳">
+    <h3>جامعه فعال</h3>
+    <p>پروژه‌هاتو با بقیه به اشتراک بذار و بازخورد بگیر.</p>
+  </div>
+</section>
+
+<section class="features">
+  <div class="feature">
+    <h3>پروژه محور</h3>
+    <p>هر دوره شامل پروژه‌های واقعی است</p>
+  </div>
+  <div class="feature">
+    <h3>کد تمیز</h3>
+    <p>با استانداردهای حرفه‌ای کدنویسی</p>
+  </div>
+  <div class="feature">
+    <h3>محیط تیره</h3>
+    <p>دوستانه برای چشم و مناسب شب‌زنده‌داران</p>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,1167 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Tahoma, sans-serif;
+  color: #e0e0e0;
+  line-height: 1.8;
+}
+
+/* هدر */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background:url(./back_img/back.jpeg) no-repeat;
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+}
+
+.header .logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #00ffcc;
+  font-weight: bold;
+}
+
+.header img {
+  width: 50px;
+  border-radius: 5px;
+}
+
+.nav ul {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.nav a {
+  text-decoration: none;
+  color: #eee;
+  position: relative;
+  padding: 0.5rem 0;
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: #00ffcc;
+  transition: width 0.3s;
+}
+
+.nav a:hover::after {
+  width: 100%;
+}
+
+/* --- اسلایدر --- */
+.slider {
+  position: relative;
+  width: 100%;         /* کل عرض مرورگر */
+  height: 70vh;       /* کل ارتفاع مرورگر */
+  overflow: hidden;
+  min-width: 100%;
+}
+
+.slides {
+  display: flex;
+  transition: transform 0.8s ease-in-out;
+  width: 100%;
+}
+
+.slide {
+  min-width: 500%;
+  position: relative;
+}
+
+.slide img {
+  width: 100%;
+  height: auto;          /* ارتفاع بر اساس نسبت تصویر */
+  display: block;
+}
+
+/* دکمه ادامه مطلب */
+.readmore {
+  position: absolute;
+  bottom: 15px;
+  right: 40px;
+  background: rgba(0, 255, 204, 0.9);
+  color: #111;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.readmore:hover {
+  background: #00ccaa;
+  color: #fff;
+}
+
+/* فلش‌ها */
+.slider button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.5);
+  border: none;
+  color: #fff;
+  font-size: 2rem;
+  padding: 10px;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.slider button:hover {
+  color: #00ccaa;
+}
+
+.prev {
+  left: 10px;
+}
+.next {
+  right: 10px;
+}
+
+/* هیرو */
+.hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 5rem 2rem;
+  text-align: center;
+}
+
+.hero-text h1 {
+  font-size: 3rem;
+  color: #00ffcc;
+}
+
+.hero-text p {
+  margin: 1.5rem 0;
+  font-size: 1.3rem;
+}
+
+.btn {
+  display: inline-block;
+  background: #00ffcc;
+  color: #111;
+  padding: 0.9rem 2rem;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: 0.3s;
+  font-weight: bold;
+}
+
+.btn:hover {
+  background: #00ccaa;
+}
+
+/* ویژگی‌ها */
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  padding: 3rem 2rem;
+  background: #111;
+}
+
+.feature {
+  background: #1a1a1a;
+  padding: 2rem;
+  border-radius: 12px;
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.feature:hover {
+  transform: translateY(-8px);
+}
+
+/* فوتر */
+.footer {
+  text-align: center;
+  padding: 1rem;
+  background: #1a1a1a;
+  margin-top: 2rem;
+  color: #aaa;
+}
+
+/* نوار منو */
+
+/*1*/
+/* Highlight زیر منو با افکت اسلاید */
+.navbar ul li a {
+  position: relative;
+  padding: 5px 0;
+}
+
+.navbar ul li a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0%;
+  height: 3px;
+  background: #00ffaa;
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+.navbar ul li a:hover::after,
+.navbar ul li a.active::after {
+  width: 60%; /* پهنای خط زیر لینک */
+}
+
+/* تغییر رنگ و پس زمینه ملایم هنگام هاور */
+.navbar ul li a:hover {
+  color: #00ffaa;
+  background: rgba(0, 255, 170, 0.05);
+  border-radius: 5px;
+  padding: 5px 10px;
+  transition: 0.3s;
+}
+
+/* تغییر navbar هنگام اسکرول */
+.navbar.scrolled {
+  background: #0d0d0d;
+  box-shadow: 0 4px 20px rgba(0, 255, 170, 0.3);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+/*2*/
+
+/*3*/
+/* پایه navbar */
+.navbar {
+  position: sticky;
+  top: 0;
+  background: rgba(10,10,10,0.95);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 2rem;
+  z-index: 1000;
+  border-bottom: 2px solid #00ffaa;
+  transition: all 0.4s ease;
+}
+
+.navbar .logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #00ffaa;
+}
+
+/* لینک‌ها */
+.navbar ul {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+}
+
+.navbar ul li a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  position: relative;
+  transition: 0.3s;
+}
+
+.navbar ul li a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 3px;
+  background: #00ffaa;
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+.navbar ul li a:hover::after,
+.navbar ul li a.active::after {
+  width: 70%;
+}
+
+.navbar ul li a:hover {
+  color: #00ffaa;
+  background: rgba(0, 255, 170, 0.1);
+}
+
+/* هانبرگر */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 1100;
+}
+
+.hamburger span {
+  width: 28px;
+  height: 3px;
+  background: #00ffaa;
+  border-radius: 3px;
+  transition: all 0.4s ease;
+}
+
+/* انیمیشن تبدیل به X */
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* واکنش‌گرا: موبایل */
+@media(max-width:768px){
+  .hamburger {
+    display: flex;
+  }
+  .navbar ul {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    height: 100vh;
+    width: 70%;
+    background: rgba(10,10,10,0.97);
+    flex-direction: column;
+    gap: 0;
+    padding-top: 6rem;
+    transition: left 0.4s ease;
+  }
+  .navbar ul.active {
+    left: 0;
+  }
+  .navbar ul li a {
+    padding: 15px 20px;
+    font-size: 1.2rem;
+  }
+}
+
+/*4*/
+
+.navbar {
+  background: #1a1a1a;
+  border-bottom: 2px solid #009688;
+  padding: 0.8rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar .logo {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #00e0c6;
+}
+
+.navbar .nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.2rem;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar .nav-links li a {
+  text-decoration: none;
+  color: #e0fdfc;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.navbar .nav-links li a:hover,
+.navbar .nav-links li a.active {
+  color: #00e0c6;
+}
+
+/* صفحه‌های داخلی */
+.page-content {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+.page-content h1 {
+  color: #00e0c6;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid #009688;
+  display: inline-block;
+  padding-bottom: 0.3rem;
+}
+
+/* کارت دوره‌ها */
+.courses {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.course-card {
+  background: #1a1a1a;
+  border: 1px solid #009688;
+  border-radius: 12px;
+  padding: 1.2rem;
+  transition: 0.3s;
+}
+
+.course-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 20px rgba(0, 230, 200, 0.3);
+}
+
+.course-card h3 {
+  color: #00e0c6;
+  margin: 0 0 0.5rem;
+}
+
+.course-card a {
+  display: inline-block;
+  margin-top: 1rem;
+  text-decoration: none;
+  color: #0d0d0d;
+  background: #00e0c6;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.course-card a:hover {
+  background: #009688;
+  color: #fff;
+}
+
+/* فرم تماس */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 0.8rem;
+  border: 1px solid #009688;
+  border-radius: 8px;
+  background: #1a1a1a;
+  color: #e0fdfc;
+  resize: none;
+}
+
+.contact-form button {
+  background: #00e0c6;
+  border: none;
+  padding: 0.8rem;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contact-form button:hover {
+  background: #009688;
+  color: #fff;
+}
+
+/* هدر اصلی صفحه خانه */
+.hero {
+  text-align: center;
+  padding: 5rem 1rem;
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+              url("https://via.placeholder.com/1200x500") center/cover no-repeat;
+  color: #fff;
+  background-image: url("./back_img/back3.jfif"); /* مسیر عکس */
+  background-size: cover;       /* کل سکشن رو پر کنه */
+  background-position: center;  /* وسط چین باشه */
+  background-attachment: fixed; /* پارالاکس ساده */
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.hero .btn {
+  text-decoration: none;
+  background: #00e0c6;
+  color: #0d0d0d;
+  padding: 0.8rem 1.5rem;
+  border-radius: 10px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.hero .btn:hover {
+  background: #009688;
+  color: #fff;
+}
+
+
+/*بخش پروژه ها */
+body {
+  font-family: "Vazirmatn", sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #0d0d0d; /* مشکی */
+  color: #e0fdfc; /* سبزابی روشن */
+}
+
+header {
+  text-align: center;
+  padding: 2rem 1rem;
+  border-bottom: 2px solid #00e0c6; /* سبزابی */
+}
+
+header h1 {
+  font-size: 2.5rem;
+  margin: 0;
+  color: #00e0c6;
+}
+
+header p {
+  margin-top: 0.5rem;
+  font-size: 1.2rem;
+  opacity: 0.8;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  padding: 2rem;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.project-card {
+  background:url(./back_img/back2.jpeg) no-repeat;
+  border: 1px solid #009688;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 25px rgba(0, 230, 200, 0.3);
+}
+
+.project-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-bottom: 2px solid #009688;
+}
+
+.project-card .content {
+  padding: 1rem;
+}
+
+.project-card h3 {
+  margin: 0;
+  font-size: 1.4rem;
+  color: #00e0c6;
+}
+
+.project-card p {
+  font-size: 0.95rem;
+  margin: 0.5rem 0 1rem;
+  color: #b0f5ef;
+}
+
+.project-card a {
+  display: inline-block;
+  text-decoration: none;
+  color: #0d0d0d;
+  background: #00e0c6;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  font-weight: bold;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.project-card a:hover {
+  background: #5b706e;
+  color: #fff;
+}
+
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  border-top: 2px solid #00ffaa;
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+/*تنظیمات فونت */
+@font-face {
+  font-family: 'Vazir';
+  src: url('./font/Vazir-Bold.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+
+body {
+  font-family: 'Vazirmatn', sans-serif;
+}
+
+.slider {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin: auto;
+  overflow: hidden;
+}
+
+.slides {
+  display: flex;
+  transition: transform 0.8s ease-in-out; /* انیمیشن حرکت */
+  width: 100%;
+}
+
+.slide {
+  min-width: 100%;
+  box-sizing: border-box;
+}
+
+.slider button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.5);
+  border: none;
+  color: #fff;
+  font-size: 2rem;
+  padding: 10px;
+  cursor: pointer;
+  z-index: 10;
+  right: auto;
+}
+
+.slider .prev {
+  left: 10px;
+}
+
+.slider .next {
+  right: 10px;
+}
+
+.dots {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin: 0 5px;
+  background: #bbb;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.dot.active {
+  background: #00ffcc; /* رنگ نقطه فعال */
+}
+
+/* هدر اصلی */
+.main-header {
+  background: #0a0a0a;
+  border-bottom: 2px solid #00ffaa;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between; /* فاصله بین لوگو و دکمه‌ها */
+  align-items: center;
+  padding: 10px 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  height: 50px;
+  border-radius: 10px;
+}
+
+.logo span {
+  margin-right: 10px;
+  font-weight: bold;
+  font-size: 20px;
+  color: #00ffaa;
+}
+
+/* جستجو */
+/* ظرف سرچ‌بار: اندازه و موقعیت مرجع برای نتایج */
+.search-box {
+  position: relative; /* برای اینکه نتایج نسبت به سرچ باکس محاسبه بشن */
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+/* ورودی تا لبه‌های ظرف پُر بشه */
+.search-box input {
+  flex: 1;                 /* خودش رو بسط بده */
+  max-width: 600px;        /* حداکثر عرض */
+  min-width: 250px;        /* حداقل عرض برای موبایل */
+  padding: 10px 15px;
+  border-radius: 0 6px 6px 0;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+.search-box button {
+  padding: 10px 20px;
+  border-radius: 6px 0 0 6px;
+  border: none;
+  background: #00ffaa;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.search-box button:hover {
+  background: #00cc88;
+}
+
+/* اکشن‌های کاربر */
+.user-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border-radius: 10px;
+
+}
+
+.user-actions a {
+  color: #fff;
+  font-size: 18px;
+  text-decoration: none;
+}
+
+.user-actions .login-btn {
+  background: #00ffaa;
+  color: #000;
+  padding: 5px 12px;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.user-actions .login-btn:hover {
+  background: #00cc88;
+}
+
+.login-btn {
+  background: #00e0ff;
+  color: #121212;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+}
+.login-btn:hover {
+  background: #00b3cc;
+}
+
+
+/* ناوبری پایین هدر */
+.navbar {
+  background: #111;
+  padding: 10px 20px;
+  text-align: center;
+}
+
+.navbar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+}
+
+.navbar ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+.navbar ul li a:hover {
+  color: #00ffaa;
+}
+
+/* نتایج پیشنهادی دقیقاً زیر سرچ */
+.search-results {
+  position: absolute;
+  top: 100%; /* دقیقا زیر input */
+  left: 50%;
+  transform: translateX(-50%); /* وسط‌چین */
+  width: 60%; /* هم‌اندازه input */
+  max-width: 600px;
+  background: #222;
+  border: 1px solid #444;
+  border-radius: 6px;
+  margin-top: 5px;
+  display: none;
+  z-index: 1000; /* بیاد روی اسلایدر */
+  list-style: none;
+  padding: 0;
+}
+
+/* آیتم‌های نتیجه */
+.result-item {
+  padding: 10px;
+  cursor: pointer;
+  border-bottom: 1px solid #333;
+  color: #fff;
+}
+
+.result-item:hover {
+  background: #00ffaa;
+  color: #000;
+}
+
+.result-item.no-result {
+  color: #aaa;
+  text-align: center;
+}
+
+/* واکنش‌گرا */
+@media (max-width: 640px) {
+  .search-box {
+    flex-basis: 100%;
+    width: 100%;
+  }
+}
+
+/*بخش کارت های معرفی و مطالب*/
+.info-section {
+  display: flex;
+  flex-direction: column;   /* کارت‌ها زیر هم */
+  align-items: center;
+  gap: 3rem;                /* فاصله بین کارت‌ها */
+  padding: 3rem 1rem;
+}
+
+.info-card {
+  width: 90%;               /* بزرگ‌تر */
+  max-width: 700px;
+  height: 350px;
+  padding: 3rem 2rem;
+  border-radius: 20px;
+  text-align: center;
+  border: 2px solid #00ffaa;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 255, 170, 0.1);
+  transition: transform 0.5s ease;
+}
+
+.info-card img {
+  width: 90px;             /* آیکون بزرگ‌تر */
+  margin-bottom: 1rem;
+}
+
+.info-card h3 {
+  color: #00ffaa;
+  font-size: 1.8rem;
+  margin-bottom: 0.8rem;
+}
+
+.info-card p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.info-card:hover {
+  transform: scale(1.03);   /* بزرگ شدن ملایم روی هاور */
+}
+
+/* افکت ظاهر شدن با اسکرول */
+.reveal {
+  opacity: 0;
+  transform: translateY(80px) scale(0.9);  /* دیرتر و کوچیک‌تر شروع کنه */
+  transition: all 1.2s ease;               /* انیمیشن کندتر */
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+
+/*test*/
+/* ---------- ناوبری ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #111;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 2rem;
+  border-bottom: 2px solid #00ffaa;
+  transition: all 0.3s ease;
+}
+
+/* لوگو */
+.navbar .logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #00ffaa;
+}
+
+/* منو لینک‌ها */
+.navbar ul {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+}
+
+.navbar ul li a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 6px;
+  position: relative;
+  transition: 0.3s;
+}
+
+/* افکت خط زیر لینک */
+.navbar ul li a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 3px;
+  background: #00ffaa;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.navbar ul li a:hover::after,
+.navbar ul li a.active::after {
+  width: 70%;
+}
+
+/* تغییر رنگ هنگام هاور */
+.navbar ul li a:hover {
+  color: #00ffaa;
+  background: rgba(0, 255, 170, 0.1);
+}
+
+/* هانبرگر (موبایل) */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 1100;
+}
+
+.hamburger span {
+  width: 28px;
+  height: 3px;
+  background: #00ffaa;
+  border-radius: 3px;
+  transition: all 0.4s ease;
+}
+
+/* انیمیشن تبدیل به X */
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* واکنش‌گرا موبایل */
+@media (max-width:768px){
+
+  .features {
+    grid-template-columns: 1fr; /* همه زیر هم */
+    gap: 1.5rem;               /* فاصله مناسب */
+    padding: 2rem 1rem;
+  }
+
+  .feature {
+    width: 100%;       /* پر کردن عرض */
+    max-width: 500px;  /* برای اینکه وسط باشه */
+    margin: 0 auto;    /* وسط‌چین */
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .navbar ul {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 70%;
+    height: 100vh;
+    flex-direction: column;
+    gap: 0;
+    padding-top: 6rem;
+    background: rgba(17,17,17,0.97);
+    transition: left 0.4s ease;
+  }
+
+  .navbar ul.active {
+    left: 0;
+  }
+
+  .navbar ul li a {
+    padding: 15px 20px;
+    font-size: 1.2rem;
+  }
+}
+
+
+@media (max-width: 768px) {
+
+  /* لوگو و سرچ‌بار زیر هم */
+  .topbar {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px; /* فاصله بین لوگو و سرچ */
+  }
+
+  /* باکس سرچ بیاد تمام عرض و زیر لوگو */
+  .search-box {
+    width: 100%;
+    margin-top: 10px;
+    justify-content: center;
+  }
+
+  /* حذف دکمه سرچ */
+  .search-box button {
+    display: none;
+  }
+
+  /* لبه‌های input گرد چون دکمه نیست */
+  .search-box input {
+    width: 90%;
+    border-radius: 8px;
+  }
+}
+
+/* فرم پروژه */
+.form-input, .project-textarea {
+    width: 100%;
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: 1px solid #00e0c6;
+    background: #1a1a1a;
+    color: #e0fdfc;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+.form-input:focus, .project-textarea:focus {
+    outline: none;
+    border-color: #00ffaa;
+    box-shadow: 0 0 5px rgba(0, 255, 170, 0.5);
+}
+
+.file-input {
+    display: block;
+    margin-bottom: 1rem;
+    color: #fff;
+}
+
+.project-form button {
+    display: inline-block;
+    background: #00e0c6;
+    color: #0d0d0d;
+    padding: 0.8rem 1.5rem;
+    border-radius: 10px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.project-form button:hover {
+    background: #009688;
+    color: #fff;
+}
+
+/* بخش سورس کد */
+.source-code {
+    margin-top: 30px;
+}
+
+.source-code a {
+    display: inline-block;
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.source-code textarea {
+    width: 100%;
+    padding: 10px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 14px;
+    background-color: #f4f4f4;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.source-code button {
+    margin-top: 10px;
+    background-color: #007BFF;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.source-code button:hover {
+    background-color: #0056b3;
+}

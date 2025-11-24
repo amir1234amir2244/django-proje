@@ -1,0 +1,20 @@
+{% extends "mainapp/base.html" %}
+{% load static %}
+
+{% block title %}افزودن پروژه{% endblock %}
+
+{% block content %}
+<main class="page-content">
+  <nav>
+    <a href="{% url 'my_projects' %}">بازگشت به پروژه‌های من</a>
+  </nav>
+
+  <h1>افزودن پروژه جدید</h1>
+
+  <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">ارسال پروژه</button>
+  </form>
+</main>
+{% endblock %}

@@ -1,0 +1,119 @@
+/* صفحه‌ی جزئیات پروژه */
+.project-page {
+  background: #0d0d0d;
+  color: #e0fdfc;
+}
+
+.project-header {
+  position: relative;
+  height: 50vh;
+  background: url("https://via.placeholder.com/1200x500") center/cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+  overflow: hidden;
+}
+
+.project-header .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 150, 136, 0.5);
+}
+
+.project-header h1 {
+  font-size: 3rem;
+  z-index: 1;
+  margin: 0;
+}
+
+.project-header p {
+  z-index: 1;
+  font-size: 1.2rem;
+  margin-top: 0.5rem;
+}
+
+.project-content {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+.project-content h2 {
+  color: #00e0c6;
+  border-bottom: 2px solid #009688;
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+.description p {
+  line-height: 1.8;
+  font-size: 1.05rem;
+}
+
+.tech ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.tech li {
+  background: #1a1a1a;
+  border: 1px solid #009688;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: 0.3s;
+}
+
+.tech li:hover {
+  background: #009688;
+  color: #fff;
+}
+
+.gallery .images {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.gallery img {
+  border-radius: 10px;
+  transition: transform 0.3s ease;
+}
+
+.gallery img:hover {
+  transform: scale(1.05);
+}
+
+.links {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.links .btn {
+  display: inline-block;
+  text-decoration: none;
+  color: #0d0d0d;
+  background: #00e0c6;
+  padding: 0.8rem 1.2rem;
+  border-radius: 12px;
+  font-weight: bold;
+  margin: 0 0.5rem;
+  transition: 0.3s;
+}
+
+.links .btn:hover {
+  background: #009688;
+  color: #fff;
+}
+
+footer {
+  text-align: center;
+  padding: 2rem;
+  font-size: 0.9rem;
+}

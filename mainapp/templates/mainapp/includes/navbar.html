@@ -1,0 +1,28 @@
+{% load static %}
+
+<div class="navbar">
+  <div class="logo">Pikabit</div>
+  <nav>
+    <ul>
+      <li><a href="{% url 'index' %}" class="{% if request.path == '/' %}active{% endif %}">خانه</a></li>
+      <li><a href="{% url 'projects' %}">پروژه‌ها</a></li>
+      <li><a href="{% url 'contact' %}">تماس</a></li>
+      <li><a href="{% url 'about' %}">درباره</a></li>
+      {% if user.is_authenticated %}
+        <li><a href="{% url 'my_projects' %}" class="btn">پروژه‌های من</a></li>
+        <li>
+          <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button class="btn logout-btn" type="submit">خروج</button>
+          </form>
+        </li>
+      {% else %}
+        <li><a href="{% url 'login' %}" class="btn">ورود</a></li>
+        <li><a href="{% url 'signup' %}" class="btn">ثبت‌نام</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+  <div class="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</div>

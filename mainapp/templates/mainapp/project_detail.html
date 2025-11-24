@@ -1,0 +1,65 @@
+{% extends "mainapp/base.html" %}
+{% load static %}
+
+{% block title %}{{ project.title }}{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/proj_style.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<header class="project-header" style="background-image: url('{{ project.cover_image.url }}');">
+    <div class="overlay"></div>
+    <div class="header-content">
+        <h1>{{ project.title }}</h1>
+        <p>{{ project.short_description }}</p>
+    </div>
+</header>
+
+<main class="project-content">
+
+    <section class="description">
+        <h2>درباره پروژه</h2>
+        <p>{{ project.description }}</p>
+    </section>
+
+    <section class="tech">
+        <h2>تکنولوژی‌ها</h2>
+        <ul>
+            {% for tech in tech_list %}
+                <li>{{ tech }}</li>
+            {% empty %}
+                <li>تکنولوژی مشخص نشده است</li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    {% if gallery_images %}
+    <section class="gallery">
+        <h2>گالری تصاویر</h2>
+        <div class="images">
+            {% for img in gallery_images %}
+                <img src="{{ img }}" alt="تصویر پروژه">
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <section class="links">
+        {% if project.live_link %}
+        <a href="{{ project.live_link }}" class="btn" target="_blank">مشاهده آنلاین</a>
+        {% endif %}
+
+        {% if project.github_link %}
+        <a href="{{ project.github_link }}" class="btn" target="_blank">مشاهده سورس در GitHub</a>
+        {% endif %}
+    </section>
+
+</main>
+
+<footer class="back-footer">
+    <a href="{% url 'projects' %}" class="back-link">⬅ بازگشت به لیست پروژه‌ها</a>
+</footer>
+
+{% endblock %}
